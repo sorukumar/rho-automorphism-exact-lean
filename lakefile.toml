@@ -1,0 +1,26 @@
+name = "rho_automorphism_exact"
+defaultTargets = ["Challenge", "Solution", "RhoAutomorphismExact"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "RhoAutomorphismExact"
+globs = ["RhoAutomorphismExact.+"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution"]

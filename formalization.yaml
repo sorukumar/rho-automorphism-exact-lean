@@ -1,0 +1,458 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Non-Asymptotic Quotient Pollard-Rho, Cyclotomic Fruitless-Cycle Obstructions, and Automorphism-GGM Lower Bounds for Elliptic Curves"
+  description: >-
+    Establishes machine-checked defensive cryptographic security-margin and
+    concrete generic-group lower-bound foundations for elliptic curves endowed
+    with order-m automorphism subgroups (m in {1, 2, 4, 6}), unifying exact
+    finite-N quotient birthday upper bounds, universal cyclotomic
+    fruitless-cycle obstructions, and matching Automorphism-Enhanced Shoup
+    Generic Group Model lower bounds across nine deployed curves (secp256k1,
+    Curve25519, NIST P-256, NIST P-384, NIST P-521, BLS12-381, BN254, Pallas,
+    and Vesta). Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization
+    proving ten unconditional finite-group, combinatorial, cyclotomic-algebraic,
+    and real-analytic theorems with zero heuristics and zero custom axioms.
+    Of the ten compared theorems, Theorem 1 formalizes the automorphism quotient
+    cardinality theorem of Wiener-Zuccherato (SAC 1998) and
+    Gallant-Lambert-Vanstone (2000), Theorem 9 presents an original
+    order-m automorphism-orbit generalization of Shoup's (EUROCRYPT 1997)
+    Generic Group Model lower bound, and Theorems 2-8 and 10 present original
+    non-asymptotic bounds, cyclotomic obstructions, escape thresholds, and
+    concrete deployed-curve syntheses:
+    (1) `automorphism_quotient_card` (formalizes Wiener-Zuccherato 1998 /
+    Gallant-Lambert-Vanstone 2000): for any prime r and subgroup
+    Lambda <= (ZMod r)* of order m, proves 0 < m, m | (r - 1), free action on
+    (ZMod r) \ {0}, exact quotient cardinality |(ZMod r) / Lambda| =
+    1 + (r - 1)/m via Burnside's lemma, and cyclic subgroup existence for every
+    m' | (r - 1);
+    (2) `birthday_survival_exact_and_bounds` (original): for every N >= 1 and
+    t <= N, proves 0 < S(N, t) <= 1, the exact factorial formula S(N, t) =
+    N! / ((N - t)! * N^t), unconditional upper bound S(N, t) <=
+    exp(-t(t - 1)/(2N)), and unconditional lower bound S(N, t) >=
+    exp(-t(t - 1)/(2N) - t(t - 1)(2t - 1)/(6N^2)) for all t <= N / 2;
+    (3) `ramanujan_Q_finite_bounds` (original): for every N >= 1, proves the
+    unconditional finite-N Gaussian sandwich sqrt(pi*N/2) - 1 <= Q(N) <=
+    sqrt(pi*N/2) + 1 (establishing the lower bound via the exact
+    Ramanujan-Gamma integral 1 + Q(N) = int_0^inf e^{-x}(1 + x/N)^N dx >=
+    int_0^inf e^{-x^2/(2N)} dx and the upper bound via monotone Gaussian
+    Riemann-sum domination), and instantiates exact quotient expected collision
+    bounds sqrt(pi*r/(2m)) <= 1 + Q(1 + (r - 1)/m) <= sqrt(pi*r/(2m)) + 2 +
+    sqrt(pi/2) whenever m | (r - 1);
+    (4) `useful_quotient_collision_exact_prob` (original): via explicit
+    bijections over (ZMod r)^4 for any prime r, subgroup Lambda of order m, and
+    secret d : ZMod r, proves that total nonzero quotient collisions have exact
+    cardinality m * r^2 * (r - 1), useful collisions (b_1 != lambda * b_2,
+    uniquely recovering d) have exact cardinality m * r * (r - 1)^2, and the
+    exact useful-collision ratio is (r - 1)/r = 1 - 1/r;
+    (5) `affine_walk_unrolling_and_fruitless_criterion` (original): over any
+    commutative ring R, proves exact unrolling of x_{t+1} = lambda_t (x_t +
+    R_{i_t}), the exact iff universal fruitless-cycle criterion (prod lambda_t
+    = 1 and every stepWeight = 0), simultaneous (a_L, b_L) = (a_0, b_0)
+    degeneracy, and ring-homomorphism descent;
+    (6) `fruitless_short_cycle_classification` (original Universal Cyclotomic
+    Fruitless-Cycle Obstruction Theorem): in Z (m = 2), GaussianInt (m = 4),
+    and Eisenstein Z[omega] (modeled concretely on Z x Z with ring-homomorphism
+    descent eisenEval omega for omega^2 + omega + 1 = 0), proves at L = 2 that
+    (-1, -1) with i_0 = i_1 is the unique universal fruitless 2-cycle for all
+    m in {2, 4, 6} with exact fresh-step canonical-closure probability 1/(mk);
+    proves zero universal fruitless cycles of any odd length L (in particular
+    L = 3) exist for m = 2 (via Z -> ZMod 2) and m = 4 (via Z[i]/(1 + i) ~=
+    ZMod 2); proves for m = 6 that (omega, omega, omega) and (omega^2, omega^2,
+    omega^2) with i_0 = i_1 = i_2 are the exact two universal fruitless
+    3-cycles with exact fresh-step canonical-closure probability 1/(18 k^2);
+    proves the algebraic canonical-closure orbit identities; and exhibits the
+    universal primitive 4-cycle witness (1, -1, 1, -1) on (j_0, j_1, j_0, j_1)
+    escaping 2-cycle lookahead;
+    (7) `naive_walk_survival_obstruction` (original): proves
+    (1 - 1/(mk))^L <= exp(-L/(mk)) and forced step-table lower bound
+    k >= L / (m log(1/eps)) for target survival eps in (0, 1);
+    (8) `cycle_escape_and_positive_twist_tradeoff` (original): proves the sharp
+    doubling-escape theorem—2 notin U and 4 notin U (no nonzero fixed points or
+    2-cycles under x |-> [2x]) for every prime r > 13 when |U| in {2, 6} and
+    every prime r > 17 when |U| = 4—together with an explicit sharpness witness
+    at r = 17, |U| = 4 where 4 in U produces a universal doubling 2-cycle; and
+    proves positive-twist (lambda_t = 1) all-length immunity in Z paired with
+    its strict sqrt(m) cost penalty m * sqrt(pi*r/(2m)) = sqrt(pi*m*r/2) >
+    sqrt(pi*r/2);
+    (9) `automorphism_ggm_shoup_lower_bound` (original generalization of Shoup
+    1997): over prime ZMod r with order-m subgroup Lambda, proves via
+    Polynomial.card_roots' that the bad-secret set for q affine queries
+    F_i(X) = a_i + b_i X and final guess g has cardinality <= m * C(q, 2) + q
+    + 1, probability <= (m * C(q, 2) + q + 1)/r, and concrete eps = 1/2 query
+    floor q >= sqrt((r - 2)/m) for m >= 2;
+    (10) `deployed_curves_tight_security_envelope` (original): certifies
+    unconditionally across all nine deployed curves (secp256k1, Curve25519,
+    NIST P-256/384/521, BLS12-381, BN254, Pallas, Vesta) exact divisibility
+    m | (r - 1), r > 13, exact bit-length 2^(bits - 1) < r < 2^bits, finite-N
+    Ramanujan Q(N) sandwich, and k = 32 naive survival collapse <= exp(-10);
+    provides the universal prime-curve synthesis instantiating Theorems 1, 8,
+    and 9; and certifies the universal upper/lower tightness ratio sqrt(pi/2)
+    in (1.25, 1.26) and exact automorphism bit-gains 1/2 (m = 2) and in
+    (1.29, 1.30) (m = 6).
+  authors:
+    - "Saurabh Kumar"
+  responsible_maintainers:
+    - "Saurabh Kumar"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Exact Non-Asymptotic Quotient Pollard-Rho, Cyclotomic Fruitless-Cycle Obstructions, and Automorphism-GGM Lower Bounds for Elliptic Curves (original formal statements and proofs)"
+    authors:
+      - "Saurabh Kumar"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). Original formal
+      statements and machine-checked proofs in this repository:
+      (i) exact non-asymptotic finite-N birthday survival bounds (Theorem 2);
+      (ii) unconditional finite-N Ramanujan Q(N) Gaussian sandwich via the
+      Ramanujan-Gamma integral representation and quotient collision-time
+      instantiation (Theorem 3);
+      (iii) exact linear-algebra counting of useful vs. degenerate nonzero
+      quotient collisions over (ZMod r)^4 (Theorem 4);
+      (iv) exact affine walk unrolling, iff universal fruitless-cycle
+      characterization, and ring-homomorphism descent (Theorem 5);
+      (v) the Universal Cyclotomic Fruitless-Cycle Obstruction Theorem in Z,
+      GaussianInt, and Eisenstein Z[omega] including all-odd-length
+      impossibility for m in {2, 4}, exact canonical-closure fresh-step
+      probabilities 1/(mk) and 1/(18 k^2), and the universal primitive 4-cycle
+      witness (Theorem 6);
+      (vi) exponential naive-walk survival obstruction (Theorem 7);
+      (vii) sharp doubling-escape thresholds (r > 13 for m in {2, 6}, r > 17
+      for m = 4, with explicit sharpness witness at r = 17, m = 4) and
+      positive-twist all-length immunity vs. sqrt(m) slowdown (Theorem 8);
+      (viii) order-m automorphism-orbit generalization of Shoup's GGM lower
+      bound with explicit eps = 1/2 query floor (Theorem 9); and
+      (ix) concrete 9-curve deployed security envelope synthesis (Theorem 10).
+      Theorem 1 formalizes the automorphism quotient cardinality theorem of
+      Wiener-Zuccherato (SAC 1998) and Gallant-Lambert-Vanstone (2000).
+    author_endorsement: "participated"
+  - title: "Faster Attacks on Elliptic Curve Cryptosystems"
+    authors:
+      - "Michael J. Wiener"
+      - "Robert J. Zuccherato"
+    id: "doi:10.1007/3-540-48892-8_15"
+    type: "paper"
+    location: "Selected Areas in Cryptography (SAC 1998), LNCS 1556, pp. 190-200 (1999)"
+    relationship: "other"
+    note: >-
+      Introduced equivalence-class Pollard-rho search over negation and
+      automorphism orbits and identified fruitless 2-cycles on quotient walks;
+      Theorem 1 formalizes the exact quotient cardinality 1 + (r - 1)/m and
+      Theorems 5-8 develop the unified cyclotomic fruitless-cycle obstruction
+      and escape theory.
+    author_endorsement: "not-contacted"
+  - title: "Improving the Parallelized Pollard Lambda Search on Anomalous Binary Curves"
+    authors:
+      - "Robert P. Gallant"
+      - "Robert J. Lambert"
+      - "Scott A. Vanstone"
+    id: "doi:10.1090/S0025-5718-99-01119-9"
+    type: "paper"
+    location: "Mathematics of Computation 69(232), pp. 1699-1705 (2000)"
+    relationship: "other"
+    note: >-
+      Formulated automorphism-orbit equivalence classes for Pollard rho/lambda
+      search and highlighted fruitless-cycle trapping; Theorem 1 formalizes the
+      free action and exact quotient size 1 + (r - 1)/m, and Theorems 5-8
+      provide the exact cyclotomic classification and escape analysis for
+      m in {2, 4, 6}.
+    author_endorsement: "not-contacted"
+  - title: "Lower Bounds for Discrete Logarithms and Related Problems"
+    authors:
+      - "Victor Shoup"
+    id: "doi:10.1007/3-540-69053-0_18"
+    type: "paper"
+    location: "EUROCRYPT 1997, LNCS 1233, pp. 256-266 (1997)"
+    relationship: "other"
+    note: >-
+      Introduced the Generic Group Model and polynomial root-counting lower
+      bound for discrete logarithms; Theorem 9 generalizes Shoup's polynomial
+      collision bound to an order-m automorphism orbit oracle over prime
+      ZMod r, proving <= (m * C(q, 2) + q + 1)/r and q >= sqrt((r - 2)/m) at
+      eps = 1/2.
+    author_endorsement: "not-contacted"
+  - title: "Monte Carlo Methods for Index Computation (mod p)"
+    authors:
+      - "John M. Pollard"
+    id: "doi:10.1090/S0025-5718-1978-0491431-9"
+    type: "paper"
+    location: "Mathematics of Computation 32(143), pp. 918-924 (1978)"
+    relationship: "background"
+    note: >-
+      Introduced the Pollard-rho method and birthday-collision complexity
+      analysis underlying Theorems 2-4.
+    author_endorsement: "not-contacted"
+  - title: "Faster Point Multiplication on Elliptic Curves with Efficient Endomorphisms"
+    authors:
+      - "Robert P. Gallant"
+      - "Robert J. Lambert"
+      - "Scott A. Vanstone"
+    id: "doi:10.1007/3-540-44647-8_11"
+    type: "paper"
+    location: "CRYPTO 2001, LNCS 2139, pp. 190-200 (2001)"
+    relationship: "background"
+    note: >-
+      Background reference for efficiently computable order-3/order-6
+      endomorphisms in Z[omega] on j = 0 curves (secp256k1, BLS12-381, BN254,
+      Pallas, Vesta) analyzed in Theorems 6 and 10.
+    author_endorsement: "not-contacted"
+  - title: "On the Use of the Negation Map in the Pollard Rho Method"
+    authors:
+      - "Joppe W. Bos"
+      - "Thorsten Kleinjung"
+      - "Arjen K. Lenstra"
+    id: "doi:10.1007/978-3-642-14518-6_9"
+    type: "paper"
+    location: "Algorithmic Number Theory Symposium (ANTS-IX 2010), LNCS 6197, pp. 66-82 (2010)"
+    relationship: "background"
+    note: >-
+      Background reference analyzing fruitless 2-cycles, 4-cycles, and cycle
+      mitigation for the m = 2 negation map in Pollard-rho; Theorem 6
+      generalizes the algebraic fruitless-cycle classification across m in
+      {2, 4, 6} and exhibits the universal primitive 4-cycle witness.
+    author_endorsement: "not-contacted"
+  - title: "ec-dlog-lean-v1: Machine-Checked Subexponential ECDLP Formalization (kzoacn/math)"
+    authors:
+      - "kzoacn"
+    id: "https://github.com/kzoacn/math"
+    type: "website"
+    location: "Repository kzoacn/math (ec-dlog-lean-v1, verified deterministic L_q(1/2, c) ECDLP)"
+    relationship: "background"
+    note: >-
+      Contextual benchmark: ec-dlog-lean-v1 gives an external-kernel-verified
+      deterministic L_q(1/2, c) ECDLP Turing machine, but its existential
+      constant satisfies c >= 18 (multitape) / c >= 36 (single-tape), pushing
+      crossover against Pollard-rho past n > 18,000 bits and leaving
+      automorphism Pollard-rho and the Automorphism-GGM floor as the tight
+      concrete security baseline for 256-521 bit deployed curves.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "94A60"
+    - "68V20"
+    - "11Y16"
+    - "60C05"
+    - "14G50"
+
+status:
+  scope: >-
+    Complete, sorry-free formalization of all ten compared theorems in Lean
+    4.35.0 + Mathlib: one formalization of Wiener-Zuccherato (1998) /
+    Gallant-Lambert-Vanstone (2000) quotient cardinality (Theorem 1), one
+    original order-m automorphism generalization of Shoup's (1997) GGM bound
+    (Theorem 9), and eight original theorems covering non-asymptotic birthday
+    survival, Ramanujan Q(N), useful-collision counting, affine walk unrolling,
+    cyclotomic fruitless-cycle classification, survival obstruction, sharp
+    doubling-escape and positive-twist tradeoffs, and 9-curve concrete
+    envelopes (Theorems 2-8, 10).
+    Not formalized: primality proofs for the nine 253-521 bit curve group
+    orders (isolated via `[Fact (Nat.Prime r)]` in Theorem 10's universal
+    prime-curve synthesis), Weierstrass curve group-order identities
+    |E(F_p)| = r and geometric construction of j = 0 endomorphisms, random-walk
+    mixing gaps between k-adding walks and i.i.d. uniform draws on G/Lambda,
+    and interactive adaptive GGM game-hopping over random bitstring encodings
+    (Theorem 9 formalizes Shoup's canonical non-adaptive polynomial transcript
+    root-counting bound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "RhoAutomorphismExact.automorphism_quotient_card"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.birthday_survival_exact_and_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.ramanujan_Q_finite_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.useful_quotient_collision_exact_prob"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.affine_walk_unrolling_and_fruitless_criterion"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.fruitless_short_cycle_classification"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.naive_walk_survival_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.cycle_escape_and_positive_twist_tradeoff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.automorphism_ggm_shoup_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "RhoAutomorphismExact.deployed_curves_tight_security_envelope"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Author-led problem formulation, literature review (Pollard 1978,
+        Shoup 1997, Wiener-Zuccherato 1998, Gallant-Lambert-Vanstone 2000/2001,
+        Bos-Kleinjung-Lenstra 2010, kzoacn/math), theorem scoping, symbolic and
+        empirical Monte Carlo probe review, verification-pipeline design, and
+        final technical and editorial review of all declarations and
+        documentation.
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Author-directed Lean 4.35.0 + Mathlib proof drafting, tactic
+        engineering, threshold sharpening (catching the r = 17, m = 4 doubling
+        obstruction), and mechanical audit via `lake build --wfail`,
+        `#print axioms`, and `lake comparator --paranoid`.
+      cost:
+        wall_time: "~1 hour across formalization, verification, and documentation"
+        hardware: "12-core x86_64 Ubuntu server (128 GiB RAM, CPU-only)"
+      prompting_notes: >-
+        Developed under author direction from explicit theorem specifications
+        and verified symbolic/empirical probes, followed by mechanical
+        statement-vs-prose auditing and paranoid multi-kernel Comparator
+        verification.
+  notes: >-
+    All ten compared declarations compile without `sorry`, `admit`, or
+    `native_decide` under Lean 4.35.0 (`lake build --wfail` with 0 errors and 0
+    warnings), depend strictly on `[propext, Classical.choice, Quot.sound]`,
+    and passed local verification with `lake comparator --config
+    comparator.json --paranoid --inadvisably-no-sandbox` (`Your solution is
+    okay!`; separate from any Palomar Registry verification).
+
+fidelity:
+  divergences: >-
+    (1) Theorems 2 and 3 analyze the exact finite-N i.i.d. uniform birthday
+    survival product S(N, t) = prod_{i < t} (1 - i/N) and Ramanujan's Q(N) =
+    sum_{t=1}^N S(N, t) (which equals E[K] - 1 for i.i.d. uniform draws on
+    G/Lambda); the Markov-chain mixing gap between concrete k-adding random
+    walks and uniform i.i.d. draws is outside scope.
+    (2) Theorem 6 represents Z[omega] concretely as Z x Z with explicit
+    Eisenstein multiplication `eisenMul` and proves the ring-homomorphism
+    descent `eisenEval omega (eisenMul x y) = eisenEval omega x * eisenEval
+    omega y` into every commutative ring R with omega^2 + omega + 1 = 0,
+    alongside `ℤ` (m = 2) and Mathlib `GaussianInt` (m = 4). Fresh-step
+    canonical-closure probabilities 1/(mk) and 1/(18 k^2) are formalized via
+    exact uniform finite counting over Fin m x Fin k and (Fin 6 x Fin k)^2,
+    paired with the deterministic algebraic canonical-closure orbit identities.
+    (3) Theorem 8 refines the naive r > 13 doubling-escape bound: while r > 13
+    is sharp and sufficient for |U| in {2, 6} (since 4^6 - 1 = 4095 =
+    3^2 * 5 * 7 * 13), |U| = 4 admits an additional prime obstruction at
+    r = 17 (since 4^4 - 1 = 255 = 3 * 5 * 17); Theorem 8 proves both the sharp
+    sufficient threshold (r > 13 for m in {2, 6}; r > 17 for m = 4) and an
+    explicit counterexample witness U = <4> <= (ZMod 17)* of order 4.
+    (4) Theorem 9 formalizes Shoup's (1997) polynomial root-counting lemma
+    generalized to an order-m automorphism orbit oracle over an arbitrary
+    sequence of q affine linear queries F_i(X) = a_i + b_i X in (ZMod r)[X]
+    and final guess g : ZMod r; this matches the canonical non-adaptive
+    transcript produced by any adaptive generic algorithm conditioned on no
+    prior collision, while the interactive random-encoding GGM wrapper is
+    outside scope.
+    (5) Theorem 10 certifies m | (r - 1), r > 13, exact bit-length
+    2^(bits - 1) < r < 2^bits, the finite-N Ramanujan Q(N) sandwich, and
+    k = 32 naive survival collapse unconditionally for all nine concrete curve
+    integers, and instantiates Theorems 1, 8, and 9 universally for every
+    prime r with m in {2, 6}, m | (r - 1), and r > 13; formal primality
+    certificates for the nine 253-521 bit integers and Weierstrass curve
+    order identities |E(F_p)| = r are not formalized.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Verified locally under Lean 4.35.0 with `lake build --wfail` (0 errors,
+    0 warnings), `#print axioms` on all ten compared declarations (strictly
+    `[propext, Classical.choice, Quot.sound]`), forbidden-token and v0.4
+    schema cross-field checks, and `lake comparator --config comparator.json
+    --paranoid --inadvisably-no-sandbox` (`Your solution is okay!`; separate
+    from any Palomar Registry verification).
+
+alignment:
+  namespace: "RhoAutomorphismExact"
+  statements:
+    - source: "Theorem 1 (Formalizes Wiener-Zuccherato 1998 / Gallant-Lambert-Vanstone 2000: Free Action on Nonzero Elements, Exact Quotient Cardinality 1 + (r - 1)/m, and Cyclic Existence)"
+      lean: "RhoAutomorphismExact.automorphism_quotient_card"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 2 (Exact Finite-N Birthday Survival Factorial Identity and Unconditional Two-Sided Exponential Bounds)"
+      lean: "RhoAutomorphismExact.birthday_survival_exact_and_bounds"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 3 (Unconditional Finite-N Ramanujan Q(N) Gaussian Sandwich via Ramanujan-Gamma Integral and Quotient Collision-Time Bounds)"
+      lean: "RhoAutomorphismExact.ramanujan_Q_finite_bounds"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 4 (Exact Linear-Algebra Counting Over (ZMod r)^4: m*r*(r-1)^2 Useful Collisions Out of m*r^2*(r-1), Ratio 1 - 1/r)"
+      lean: "RhoAutomorphismExact.useful_quotient_collision_exact_prob"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 5 (Exact Affine Walk Unrolling Over Commutative Rings, Iff Universal Fruitless-Cycle Criterion, (a_L, b_L) Degeneracy, and Hom Descent)"
+      lean: "RhoAutomorphismExact.affine_walk_unrolling_and_fruitless_criterion"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 6 (Universal Cyclotomic Fruitless-Cycle Obstruction Theorem for m in {2, 4, 6}: L=2 Uniqueness & Prob 1/(mk), All-Odd Impossibility for m in {2, 4}, Exact Two L=3 Cycles for m=6 with Prob 1/(18k^2), Canonical Closure, and Primitive 4-Cycle Witness)"
+      lean: "RhoAutomorphismExact.fruitless_short_cycle_classification"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 7 (Exponential Naive-Walk Survival Obstruction (1 - 1/(mk))^L <= exp(-L/(mk)) Forcing k >= L / (m log(1/eps)))"
+      lean: "RhoAutomorphismExact.naive_walk_survival_obstruction"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 8 (Sharp Doubling-Escape Thresholds r > 13 [m in {2, 6}] and r > 17 [m = 4] with Sharp r = 17 Witness, and Positive-Twist Immunity vs. sqrt(m) Cost Penalty)"
+      lean: "RhoAutomorphismExact.cycle_escape_and_positive_twist_tradeoff"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 9 (Order-m Automorphism-Orbit Generalization of Shoup 1997 Generic Group Model Lower Bound <= (m*C(q,2) + q + 1)/r and eps = 1/2 Floor q >= sqrt((r - 2)/m))"
+      lean: "RhoAutomorphismExact.automorphism_ggm_shoup_lower_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 10 (Concrete Nine-Curve Security Envelope Synthesis, Tightness Ratio sqrt(pi/2) in (1.25, 1.26), and Automorphism Bit-Gains)"
+      lean: "RhoAutomorphismExact.deployed_curves_tight_security_envelope"
+      module: "Solution"
+      status: "proved"

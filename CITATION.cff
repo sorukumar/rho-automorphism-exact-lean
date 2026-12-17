@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it using the metadata below."
+title: "Exact Non-Asymptotic Quotient Pollard-Rho, Cyclotomic Fruitless-Cycle Obstructions, and Automorphism-GGM Lower Bounds for Elliptic Curves (Lean 4 Formalization)"
+type: software
+version: "v1.0.0"
+date-released: 2026-12-16
+authors:
+  - family-names: Kumar
+    given-names: Saurabh
+    orcid: "https://orcid.org/0009-0004-7944-3492"
+repository-code: "https://github.com/sorukumar/rho-automorphism-exact-lean"
+url: "https://sorukumar.com/"
+license: Apache-2.0
+abstract: >-
+  Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving ten unconditional
+  finite-group, combinatorial, cyclotomic-algebraic, and real-analytic theorems establishing
+  tight concrete security margins for elliptic curves with order-m automorphism subgroups
+  (m in {1, 2, 4, 6}):
+  (1) free action on nonzero elements, exact quotient cardinality 1 + (r - 1)/m via Burnside's
+  lemma, and cyclic subgroup existence for every m | (r - 1) (formalizing Wiener-Zuccherato
+  1998 and Gallant-Lambert-Vanstone 2000);
+  (2) exact factorial identity and unconditional two-sided finite-N exponential survival bounds
+  for birthday survival S(N, t) = prod_{i < t} (1 - i/N);
+  (3) unconditional finite-N Ramanujan Q(N) Gaussian sandwich sqrt(pi*N/2) - 1 <= Q(N) <=
+  sqrt(pi*N/2) + 1 (via the Ramanujan-Gamma integral identity 1 + Q(N) = int_0^inf e^{-x}
+  (1 + x/N)^N dx) and quotient expected collision-time bounds;
+  (4) exact linear-algebra counting over (ZMod r)^4 showing m*r*(r - 1)^2 useful collisions
+  out of m*r^2*(r - 1) nonzero quotient collisions (exact ratio 1 - 1/r);
+  (5) exact affine walk unrolling over any commutative ring R, exact iff universal fruitless-cycle
+  criterion, (a_L, b_L) = (a_0, b_0) degeneracy, and ring-homomorphism descent;
+  (6) Universal Cyclotomic Fruitless-Cycle Obstruction Theorem in Z (m = 2), GaussianInt (m = 4),
+  and Eisenstein Z[omega] (m = 6): uniqueness of (-1, -1) at L = 2 with canonical-closure
+  probability 1/(mk), all-odd-length impossibility for m in {2, 4} via Z -> ZMod 2 and
+  Z[i]/(1 + i) ~= ZMod 2, exact two L = 3 cycles (omega, omega, omega) and (omega^2, omega^2,
+  omega^2) for m = 6 with canonical-closure probability 1/(18 k^2), and a universal primitive
+  4-cycle witness (1, -1, 1, -1) on (j_0, j_1, j_0, j_1) escaping 2-cycle lookahead;
+  (7) exponential naive-walk survival obstruction (1 - 1/(mk))^L <= exp(-L/(mk)) forcing
+  k >= L / (m log(1/eps));
+  (8) sharp doubling-escape theorem (r > 13 for m in {2, 6}, r > 17 for m = 4, with explicit
+  sharpness witness at r = 17, m = 4) and positive-twist all-length immunity vs. sqrt(m)
+  slowdown tradeoff;
+  (9) Automorphism-enhanced Shoup Generic Group Model lower bound <= (m * C(q, 2) + q + 1)/r
+  with concrete eps = 1/2 query floor q >= sqrt((r - 2)/m); and
+  (10) concrete synthesis across nine deployed curves (secp256k1, Curve25519, NIST P-256,
+  NIST P-384, NIST P-521, BLS12-381, BN254, Pallas, Vesta), certifying exact matching tightness
+  ratio sqrt(pi/2) in (1.25, 1.26) and automorphism bit-gains 1/2 (m = 2) and (1.29, 1.30)
+  (m = 6).
+keywords:
+  - Pollard Rho Algorithm
+  - Elliptic Curve Discrete Logarithm Problem
+  - Generic Group Model
+  - Automorphism Quotient
+  - Fruitless Cycles
+  - Cyclotomic Integers
+  - Ramanujan Q-Function
+  - secp256k1
+  - BLS12-381
+  - Curve25519
+  - Lean 4
+  - Formal Verification
+  - Mathlib

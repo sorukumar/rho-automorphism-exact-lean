@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RhoAutomorphismExact.automorphism_quotient_card",
+    "RhoAutomorphismExact.birthday_survival_exact_and_bounds",
+    "RhoAutomorphismExact.ramanujan_Q_finite_bounds",
+    "RhoAutomorphismExact.useful_quotient_collision_exact_prob",
+    "RhoAutomorphismExact.affine_walk_unrolling_and_fruitless_criterion",
+    "RhoAutomorphismExact.fruitless_short_cycle_classification",
+    "RhoAutomorphismExact.naive_walk_survival_obstruction",
+    "RhoAutomorphismExact.cycle_escape_and_positive_twist_tradeoff",
+    "RhoAutomorphismExact.automorphism_ggm_shoup_lower_bound",
+    "RhoAutomorphismExact.deployed_curves_tight_security_envelope"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
