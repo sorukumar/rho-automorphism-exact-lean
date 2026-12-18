@@ -82,8 +82,8 @@ project:
     F_i(X) = a_i + b_i X and final guess g has cardinality <= m * C(q, 2) + q
     + 1, probability <= (m * C(q, 2) + q + 1)/r, and concrete eps = 1/2 query
     floor q >= sqrt((r - 2)/m) for m >= 2;
-    (10) `deployed_curves_tight_security_envelope` (original): certifies
-    unconditionally across all nine deployed curves (secp256k1, Curve25519,
+    (10) `deployed_curves_tight_security_envelope`: certifies
+    numeric properties (divisibility, bounds, Ramanujan Q(N), naive collapse) for all nine curve integers (secp256k1, Curve25519,
     NIST P-256/384/521, BLS12-381, BN254, Pallas, Vesta) exact divisibility
     m | (r - 1), r > 13, exact bit-length 2^(bits - 1) < r < 2^bits, finite-N
     Ramanujan Q(N) sandwich, and k = 32 naive survival collapse <= exp(-10);
@@ -98,37 +98,6 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Exact Non-Asymptotic Quotient Pollard-Rho, Cyclotomic Fruitless-Cycle Obstructions, and Automorphism-GGM Lower Bounds for Elliptic Curves (original formal statements and proofs)"
-    authors:
-      - "Saurabh Kumar"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). Original formal
-      statements and machine-checked proofs in this repository:
-      (i) exact non-asymptotic finite-N birthday survival bounds (Theorem 2);
-      (ii) unconditional finite-N Ramanujan Q(N) Gaussian sandwich via the
-      Ramanujan-Gamma integral representation and quotient collision-time
-      instantiation (Theorem 3);
-      (iii) exact linear-algebra counting of useful vs. degenerate nonzero
-      quotient collisions over (ZMod r)^4 (Theorem 4);
-      (iv) exact affine walk unrolling, iff universal fruitless-cycle
-      characterization, and ring-homomorphism descent (Theorem 5);
-      (v) the Universal Cyclotomic Fruitless-Cycle Obstruction Theorem in Z,
-      GaussianInt, and Eisenstein Z[omega] including all-odd-length
-      impossibility for m in {2, 4}, exact canonical-closure fresh-step
-      probabilities 1/(mk) and 1/(18 k^2), and the universal primitive 4-cycle
-      witness (Theorem 6);
-      (vi) exponential naive-walk survival obstruction (Theorem 7);
-      (vii) sharp doubling-escape thresholds (r > 13 for m in {2, 6}, r > 17
-      for m = 4, with explicit sharpness witness at r = 17, m = 4) and
-      positive-twist all-length immunity vs. sqrt(m) slowdown (Theorem 8);
-      (viii) order-m automorphism-orbit generalization of Shoup's GGM lower
-      bound with explicit eps = 1/2 query floor (Theorem 9); and
-      (ix) concrete 9-curve deployed security envelope synthesis (Theorem 10).
-      Theorem 1 formalizes the automorphism quotient cardinality theorem of
-      Wiener-Zuccherato (SAC 1998) and Gallant-Lambert-Vanstone (2000).
-    author_endorsement: "participated"
   - title: "Faster Attacks on Elliptic Curve Cryptosystems"
     authors:
       - "Michael J. Wiener"
@@ -136,7 +105,7 @@ sources:
     id: "doi:10.1007/3-540-48892-8_15"
     type: "paper"
     location: "Selected Areas in Cryptography (SAC 1998), LNCS 1556, pp. 190-200 (1999)"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
       Introduced equivalence-class Pollard-rho search over negation and
       automorphism orbits and identified fruitless 2-cycles on quotient walks;
@@ -152,7 +121,7 @@ sources:
     id: "doi:10.1090/S0025-5718-99-01119-9"
     type: "paper"
     location: "Mathematics of Computation 69(232), pp. 1699-1705 (2000)"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
       Formulated automorphism-orbit equivalence classes for Pollard rho/lambda
       search and highlighted fruitless-cycle trapping; Theorem 1 formalizes the
@@ -166,7 +135,7 @@ sources:
     id: "doi:10.1007/3-540-69053-0_18"
     type: "paper"
     location: "EUROCRYPT 1997, LNCS 1233, pp. 256-266 (1997)"
-    relationship: "other"
+    relationship: "adapts"
     note: >-
       Introduced the Generic Group Model and polynomial root-counting lower
       bound for discrete logarithms; Theorem 9 generalizes Shoup's polynomial
@@ -218,7 +187,7 @@ sources:
     authors:
       - "kzoacn"
     id: "https://github.com/kzoacn/math"
-    type: "website"
+    type: "other"
     location: "Repository kzoacn/math (ec-dlog-lean-v1, verified deterministic L_q(1/2, c) ECDLP)"
     relationship: "background"
     note: >-
@@ -248,8 +217,10 @@ classification:
 status:
   scope: >-
     Complete, sorry-free formalization of all ten compared theorems in Lean
-    4.35.0 + Mathlib: one formalization of Wiener-Zuccherato (1998) /
-    Gallant-Lambert-Vanstone (2000) quotient cardinality (Theorem 1), one
+    4.35.0 + Mathlib (source-based provenance; priority unknown where
+    literature comparison does not establish it): one formalization of
+    Wiener-Zuccherato (1998) / Gallant-Lambert-Vanstone (2000) quotient
+    cardinality (Theorem 1), one
     original order-m automorphism generalization of Shoup's (1997) GGM bound
     (Theorem 9), and eight original theorems covering non-asymptotic birthday
     survival, Ramanujan Q(N), useful-collision counting, affine walk unrolling,

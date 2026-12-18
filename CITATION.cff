@@ -12,8 +12,9 @@ repository-code: "https://github.com/sorukumar/rho-automorphism-exact-lean"
 url: "https://sorukumar.com/"
 license: Apache-2.0
 abstract: >-
-  Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving ten unconditional
-  finite-group, combinatorial, cyclotomic-algebraic, and real-analytic theorems establishing
+  Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving ten finite-group,
+  combinatorial, cyclotomic-algebraic, and real-analytic theorems (primality of the
+  nine curve integers and |E(F_p)| = r outside scope) establishing
   tight concrete security margins for elliptic curves with order-m automorphism subgroups
   (m in {1, 2, 4, 6}):
   (1) free action on nonzero elements, exact quotient cardinality 1 + (r - 1)/m via Burnside's
